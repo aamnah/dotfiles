@@ -23,6 +23,15 @@ source-file ~/.config/tmux/reset.tmux
 
 # COLORS: Lasik VSCode Theme palette
 # ---------------------------------------------------------------------
+# Accent colors (from Lasik syntax highlighting)
+%hidden LAVENDER='#a8bcfc'        # theme signature — icons, active elements
+%hidden BLUE='#4daafc'            # links
+%hidden PINK='#e95678'            # variables / tags
+%hidden PEACH='#fab795'           # strings
+%hidden TEAL='#02bbcc'            # function names
+%hidden PURPLE='#d993ff'          # keywords
+%hidden RED='#f85149'             # errors
+
 # Background tones (darkest → lightest)
 %hidden BG_DARK='#01030a'         # editor bg (near-black navy)
 %hidden BG_DARKER='#010102'       # titlebar bg (almost pure black)
@@ -33,14 +42,6 @@ source-file ~/.config/tmux/reset.tmux
 %hidden FG='#cccccc'              # primary text
 %hidden FG_MUTED='#9d9d9d'        # dimmed/inactive text
 
-# Accent colors (from Lasik syntax highlighting)
-%hidden LAVENDER='#a8bcfc'        # theme signature — icons, active elements
-%hidden BLUE='#4daafc'            # links
-%hidden PINK='#e95678'            # variables / tags
-%hidden PEACH='#fab795'           # strings
-%hidden TEAL='#02bbcc'            # function names
-%hidden PURPLE='#d993ff'          # keywords
-%hidden RED='#f85149'             # errors
 
 # CUSTOM STYLES
 # Set styles here, saves me scrolling down down down.
