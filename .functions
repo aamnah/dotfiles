@@ -1,13 +1,36 @@
 #-----------------------------------------------------------------------
 #          File: ~/.functions
-#   Description: Bash/zsh shell functions — take, ii, myip, getwebsite, spy, t
+#   Description: Bash/zsh shell functions — upt, take, ii, myip, getwebsite, spy, t
 # Compatibility: Debian, Ubuntu, Armbian, macOS
 #       Version: 0.3.1
 #        Author: Aamnah
 #          Link: https://aamnah.com
 #          Date: 2014-06-21
-#       Lastmod: 2026-10-13
+#       Lastmod: 2026-11-21
 #-----------------------------------------------------------------------
+
+# upt: update all packages, show list of upgradable with desc, and upgrade all packages on confirmation
+# ---------------------------------------------------------
+upt () {
+	apt list --upgradable 2>/dev/null | awk -F/ '{print $1}' | while read pkg; do
+    echo -e "  \033[32m${pkg}\033[0m: $(apt show "$pkg" 2>/dev/null | grep "^Description: " | head -1 | sed 's/^Description: //')"
+  done
+
+  echo -n "Upgrade all? [Y/n] "
+  read answer
+  answer=${answer:-Y}
+
+  case "$answer" in
+    [Yy]) 
+			echo "\n\n \033[32m>> Upgrading ...\033[0m"
+			sudo apt upgrade -y 
+			echo "\n\n \033[32m>> Cleaning up ...\033[0m"
+			sudo apt autoremove -y
+			echo "\n\n \033[32m>> Done!\033[0m"
+			;;
+    *) echo "Cancelled." ;;
+  esac
+}
 
 # take: create a dir (with parents if needed) and cd into it
 # ---------------------------------------------------------
@@ -230,7 +253,7 @@ myip() {
 #   -e, --adjust-extension    save HTML/CSS documents with proper extensions 
 #   -U, --user-agent=AGENT    pretend to be a browser
 #   -l, --level               max recursion depth 5 (safety; prevents crawling forever) --mirror sets this as inf
-#   robots=off                ignore robots.txt https://www.gnu.org/software/wget/manual/html_node/Robot-Exclusion.html
+#   robots=off								ignore robots.txt https://www.gnu.org/software/wget/manual/html_node/Robot-Exclusion.html
 #
 #   Other useful flags worth knowing about:
 #   --limit-rate=20k   throttle download speed
