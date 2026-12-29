@@ -1,0 +1,112 @@
+/*----------------------------------------------------------------------
+ *          File: ~/.config/ghostty/lasik.css
+ *   Description: Lasik look for Ghostty: button tabs, a border around
+ *                every pane (brighter on the active one), space
+ *                between panes
+ * Compatibility: Linux only (Ghostty's GTK app, 1.1.0 or newer)
+ *       Version: 0.1.0
+ *        Author: Aamnah
+ *          Link: https://aamnah.com
+ *          Date: 2026-12-29
+ *       Lastmod: 2026-12-29
+ *----------------------------------------------------------------------
+ *
+ * Loaded by this line in config.ghostty:
+ *   gtk-custom-css = lasik.css
+ * Reloading the config (ctrl+shift+,) reads this file again too.
+ * If a change does not show, quit Ghostty and start it again.
+ *
+ * The names .window, .surface and .split are from Ghostty's own layout files.
+ * The names tabbar, tabbox and tab are from libadwaita (the GNOME library that draws
+ * the tab bar) and can differ between its versions.
+ *
+ * To see the real names and try changes live:
+ *   env GTK_DEBUG=interactive ghostty
+ * A rule that names something that does not exist is skipped
+ * silently. A syntax error is printed in the terminal you started
+ * Ghostty from.
+ *
+ * Colours (Lasik palette):
+ *   #01030a  OBSIDIAN_900  pane background
+ *   #040c1d  OBSIDIAN_700  tab bar, space between panes
+ *   #0e192b  OBSIDIAN_500  tab you are not in
+ *   #1b273a  OBSIDIAN_300  tab under the mouse
+ *   #303d52  OBSIDIAN_50   tab you are in
+ *   #272d3f  NEUTRAL_900   border of the other panes
+ *   #c175ea  MAUVE_500     border of the active pane
+ *   #8595c9  NEUTRAL_500   text of the other tabs
+ *   #cad8ff  NEUTRAL_200   text of the active tab
+ */
+
+/* ---- Tabs: buttons with three states ---- */
+
+/* A tab you are not in:
+ * OBSIDIAN_500; text NEUTRAL_500 on it: 5.99:1. */
+.window tabbar tab {
+	background-color: #0e192b;
+	color: #8595c9;
+}
+
+/* The mouse is over a tab you are not in: a step lighter, and the
+ * text brightens. OBSIDIAN_300; text NEUTRAL_300 on it: 9.17:1. */
+.window tabbar tab:hover {
+	background-color: #1b273a;
+	color: #b7c9ff;
+}
+
+/* The tab you are in (GTK calls it "selected"): the lightest button
+ * and bold text, so it is not marked by colour alone.
+ * OBSIDIAN_50; text NEUTRAL_200 on it: 7.72:1.
+ * Common mistake: putting this rule above the hover rule. A later
+ * rule wins, so the active tab would change colour under the mouse. */
+.window tabbar tab:selected,
+.window tabbar tab:selected:hover {
+	background-color: #303d52;
+	color: #cad8ff;
+	font-weight: bold;
+}
+
+/* The thin lines libadwaita draws between tabs: hidden, the space
+ * between the buttons separates them already.
+ * They only show between two tabs that are both not active and not
+ * under the mouse, so test with four tabs or more before deleting
+ * this rule. */
+.window tabbar tabbox > separator {
+	background: none;
+}
+
+/* ---- Panes: border and space ---- */
+
+/* Every pane: a 1px border and 4px of space outside it. Two panes side by
+ * side are 4 + 4 px apart.
+ * Common mistake: giving only the active pane a border. The border
+ * takes up room, so the text would jump each time you change pane.
+ * Every pane has one; only its colour changes. */
+.window .surface {
+	margin: 4px;
+	border: 1px solid #272d3f;
+}
+
+/* The pane you are typing in: a bright border.
+ * MAUVE_500, hand-picked in the palette.
+ * On OBSIDIAN_900: 6.87:1 (a border needs 3:1).
+ * :focus-within means "the keyboard focus is somewhere inside". */
+.window .surface:focus-within {
+	border-color: #c175ea;
+}
+
+/* Ghostty's own divider line between two panes: invisible, so only
+ * the space and the two pane borders are left. It is still there,
+ * so dragging the space between panes still resizes them.
+ * The line is drawn as a background image by libadwaita, so the
+ * image is removed too, and opacity: 0 hides anything that is left.
+ * Three selectors, because the part's parents are named differently
+ * between Ghostty versions; the ones that match nothing are skipped. */
+.window .split paned > separator,
+.window paned > separator,
+paned > separator {
+	background: none;
+	background-color: transparent;
+	background-image: none;
+	opacity: 0;
+}

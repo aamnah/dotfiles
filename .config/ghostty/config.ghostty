@@ -1,1 +1,84 @@
+#-----------------------------------------------------------------------
+#          File: ~/.config/ghostty/config.ghostty
+#   Description: Default configuration for Ghostty terminal
+# Compatibility: Debian, Ubuntu, macOS
+#       Version: 0.1.0
+#        Author: Aamnah
+#          Link: https://aamnah.com
+#          Date: 2026-12-29
+#       Lastmod: 2026-12-29
+#-----------------------------------------------------------------------
+#
+# Syntax: key = value. A comment needs its own line (no comment after
+# a value). Check the file with:  ghostty +validate-config
+# Reload in a running Ghostty with ctrl+shift+, (cmd+shift+, on macOS).
+
+# -- UI ----------------------------------------------------------------
+# bold, italic and bold italic are picked from the same family
+# automatically
+font-size = 14
+font-family = "Hasklug Nerd Font Mono"
+
+# -- Theme -------------------------------------------------------------
+# looked up in ~/.config/ghostty/themes/lasik
 theme = lasik
+
+# -- Mouse -------------------------------------------------------------
+# Shift+drag selects text even when tmux has mouse mode on.
+# This is Ghostty's default (false = shift is never handed to the
+# program inside)
+mouse-shift-capture = false
+
+# -- Splits ------------------------------------------------------------
+# Ghostty has one layout, tmux-like splits.
+# For "stack" (one pane fills the window), use toggle_split_zoom: ctrl+shift+enter.
+# A new split opens in the same folder as the current one by default
+# Common mistake: writing the symbol (\ or -) instead of the key name.
+keybind = ctrl+shift+backslash=new_split:right
+keybind = ctrl+shift+minus=new_split:down
+
+# navigate between splits
+keybind = ctrl+shift+h=goto_split:left
+keybind = ctrl+shift+l=goto_split:right
+keybind = ctrl+shift+k=goto_split:up
+keybind = ctrl+shift+j=goto_split:down
+
+# close the pane you are in; the tab only when it has one pane left
+# (Ghostty's default for this key on Linux closes the whole tab)
+keybind = ctrl+shift+w=close_surface
+
+# -- Windows -----------------------------------------------------------
+# default window size, in cells (columns x rows)
+# Both must be set, or Ghostty ignores them.
+window-width = 120
+window-height = 32
+
+# -- Look --------------------------------------------------------------
+# Colours are Lasik palette steps.
+
+# tab bar always shown, also with one tab
+# window-show-tab-bar = always
+# tabs keep their own width, so each one can be a pill
+gtk-wide-tabs = false
+
+# title bar and tab bar in Lasik colours (needs window-theme = ghostty)
+# OBSIDIAN_700 with NEUTRAL_200 text (13.74:1); the same background
+# shows in the space between panes
+window-theme = ghostty
+window-titlebar-background = #040c1d
+window-titlebar-foreground = #cad8ff
+
+# space between a pane's edge and its text
+window-padding-x = 8
+window-padding-y = 8
+
+# fade the panes you are not in (1 = no fade, default 0.7)
+# Common mistake: going under 0.8. Grey text (git hints) is 4.75:1
+# at 0.8 and 3.82:1 at 0.7, too faint to read.
+unfocused-split-opacity = 0.5
+unfocused-split-fill = #01030a
+
+# pill tabs, pane borders and the space between panes (Linux only)
+# Path is relative to this file. Read at start-up: quit Ghostty and
+# start it again after changing the CSS.
+gtk-custom-css = themes/lasik.css
