@@ -77,21 +77,36 @@
 
 /* ---- Panes: border and space ---- */
 
-/* Every pane: a 1px border and 4px of space outside it. Two panes side by
- * side are 4 + 4 px apart.
+/* A pane on its own in a tab: no space and no border, so it reaches
+ * the window's edges. The window cuts everything inside it to its
+ * own rounded bottom corners, so the pane gets exactly the window's
+ * curve there.
+ * Common mistake: border-radius on the pane itself. GTK draws the
+ * curve but does not cut the terminal to it, so the square corners
+ * stay. Only the window cuts its content. */
+.window .surface {
+	margin: 0;
+	border: none;
+}
+
+/* A pane that shares the tab with other panes: 4px of space outside
+ * it and a 1px dark border. Two panes side by side are 4 + 4 px
+ * apart. Ghostty wraps panes in a part named "split" only when a
+ * tab has two or more, so ".split .surface" never matches a single
+ * pane.
  * Common mistake: giving only the active pane a border. The border
  * takes up room, so the text would jump each time you change pane.
- * Every pane has one; only its colour changes. */
-.window .surface {
+ * Every split pane has one; only its colour changes. */
+.window .split .surface {
 	margin: 4px;
 	border: 1px solid #272d3f;
 }
 
-/* The pane you are typing in: a bright border.
- * MAUVE_500, hand-picked in the palette.
+/* The pane you are typing in, when there are several: a bright
+ * border. MAUVE_500, hand-picked in the palette.
  * On OBSIDIAN_900: 6.87:1 (a border needs 3:1).
  * :focus-within means "the keyboard focus is somewhere inside". */
-.window .surface:focus-within {
+.window .split .surface:focus-within {
 	border-color: #c175ea;
 }
 
